@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kas Masuk &amp; Keluar | KasirKu</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='4') }}"></head>
+<body>
+<header class="topbar"><div><a class="brand" href="/">▣ KasirKu</a><small>SISTEM KASIR TOKO KELONTONG</small></div><a class="nav-link" href="/">Kembali ke Kasir</a></header>
+<main class="container ledger-main">
+<div class="section-heading"><div><h1>Kas Masuk &amp; Keluar</h1><p>Seluruh penerimaan dan kembalian tercatat otomatis.</p></div></div>
+<div class="stats ledger-stats">
+<div class="stat"><span>KAS MASUK</span><strong class="money-in">{{ (totals.incoming + totals.noncash)|rupiah }}</strong></div>
+<div class="stat"><span>KAS KELUAR</span><strong class="money-out">{{ totals.outgoing|rupiah }}</strong></div>
+<div class="stat"><span>SALDO TOTAL (SIMULASI)</span><strong>{{ (totals.balance + totals.noncash)|rupiah }}</strong></div>
+<div class="stat"><span>PENJUALAN NON-TUNAI (SIMULASI)</span><strong>{{ totals.noncash|rupiah }}</strong></div>
+</div>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="notice {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+<div class="ledger-layout" style="grid-template-columns:1fr">
+
+<section class="ledger-card">
+<h2>Riwayat Transaksi</h2>
+<p class="muted">Maksimal 100 catatan terbaru. Total di atas mencakup semua catatan sesi ini.</p>
+<div class="table-scroll"><table class="ledger-table"><thead><tr><th>Waktu</th><th>Keterangan</th><th>Jenis / metode</th><th>Nominal</th></tr></thead><tbody>
+{% for row in entries %}<tr><td>{{ row.date }}</td><td>{{ row.note }}</td><td>{{ {"in":"Kas masuk","out":"Kas keluar","noncash":"Kas masuk (non-tunai)"}[row.kind] }}<small>{{ row.method }}</small></td><td class="{{ 'money-out' if row.kind=='out' else 'money-in' if row.kind=='in' else '' }}">{{ '− ' if row.kind=='out' else '+ ' if row.kind=='in' else '' }}{{ row.amount|rupiah }}</td></tr>{% else %}<tr><td colspan="4" class="empty">Belum ada catatan kas. Lakukan penjualan untuk memulai.</td></tr>{% endfor %}
+</tbody></table></div></section>
+</div>
+<p class="ledger-note">Catatan disimpan pada server untuk sesi browser ini. Tidak dibagikan antarperangkat. Menghapus cookie akan menghilangkan akses ke riwayat sesi tersebut.</p>
+</main></body></html>

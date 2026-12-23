@@ -1,0 +1,19 @@
+.env
+instance/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite
+*.sqlite3
+*.zip
+*.zip.zip
+app.py
+app copy.py
+app_backup*
+app_supabase_sebelum*
+*.backup*
+gitignore
